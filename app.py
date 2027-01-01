@@ -18,7 +18,7 @@ def get_supabase():
     url = st.secrets["SUPABASE_URL"].strip().rstrip("/")
     key = st.secrets["SUPABASE_SECRET_KEY"].strip()
     return create_client(url, key)
-    )
+        )
 def test_supabase():
     try:
         result = supabase.table("videos").select("video_id").limit(1).execute()
