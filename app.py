@@ -223,7 +223,7 @@ st.markdown(
 
 with st.sidebar:
     st.header("Connection")
-    api_key = st.secrets["AIzaSyCVwS5VFIdr13kSYE-iqIEtPvzvrG_bQIA"]
+    api_key = st.secrets["YOUTUBE_API_KEY"]
     st.divider()
     st.caption("VIRALIQ 2.0 · Early access build")
     st.caption("Data is retrieved from the official YouTube Data API.")
