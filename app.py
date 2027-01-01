@@ -13,12 +13,11 @@ st.set_page_config(page_title="VIRALIQ", page_icon="⚡", layout="wide")
 API_BASE = "https://www.googleapis.com/youtube/v3"
 
 
-def test_supabase():
-    try:
-        result = supabase.table("videos").select("video_id").limit(1).execute()
-        return True, "Supabase-lesing fungerer!"
-    except Exception as exc:
-        return False, str(exc)
+@st.cache_resource
+def get_supabase():
+    return create_client(
+        st.secrets["SUPABASE_URL"],
+        st.secrets["SUPABASE_SECRET_KEY"],
     )
 
 
