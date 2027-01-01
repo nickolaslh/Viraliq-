@@ -22,6 +22,7 @@ def get_supabase():
 
     return create_client(url, key)
         )
+
 def test_supabase():
     try:
         result = supabase.table("videos").select("video_id").limit(1).execute()
