@@ -346,7 +346,8 @@ st.markdown(
 
 with st.sidebar:
     st.header("Connection")
-        if supabase:
+
+    if supabase:
         if st.button("Test Supabase"):
             success, message = test_supabase()
             if success:
