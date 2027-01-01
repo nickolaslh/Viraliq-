@@ -223,10 +223,7 @@ st.markdown(
 
 with st.sidebar:
     st.header("Connection")
-    api_key = st.text_input(
-        "YouTube Data API key",
-        type="password",
-        help="Nøkkelen brukes kun til YouTube API-kall. Ikke del den i skjermbilder eller chat.",
+    api_key = st.secrets["AIzaSyCVwS5VFIdr13kSYE-iqIEtPvzvrG_bQIA"]
     )
     st.divider()
     st.caption("VIRALIQ 2.0 · Early access build")
