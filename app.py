@@ -21,8 +21,8 @@ def get_supabase():
     st.write("Supabase URL:", url)
 
     return create_client(url, key)
+        
         )
-
 def test_supabase():
     try:
         result = supabase.table("videos").select("video_id").limit(1).execute()
