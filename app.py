@@ -249,6 +249,86 @@ def add_tracked_videos(details):
     ).execute()
 
 
+def growth_table():
+    snapshots = (
+        supabase.table("video_snapshots")
+        .select("*")
+        .order("captured_at")
+        .execute()
+        .data
+    )
+
+    videos = (
+        supabase.table("videos")
+        .select("*")
+        .execute()
+        .data
+    )
+
+    tracked_data = (
+        supabase.table("tracked_videos")
+        .select("*")
+        .order("added_at", desc=True)
+        .execute()
+        .data
+    )
+
+    tracked = pd.DataFrame(tracked_data)
+
+    if not snapshots:
+        return pd.DataFrame(), tracked
+
+    history = pd.DataFrame(snapshots)
+    video_info = pd.DataFrame(videos)
+
+    if not video_info.empty:
+        history = history.merge(
+            video_info[["video_id", "title", "channel_title"]],
+            on="video_id",
+            how="left",
+        )
+
+    history["captured_at"] = pd.to_datetime(
+        history["captured_at"], utc=True
+    )
+    history = history.sort_values("captured_at")
+
+    latest_rows = []
+
+    for video_id, group in history.groupby("video_id"):
+        group = group.sort_values("captured_at")
+
+        latest = group.iloc[-1]
+        previous = group.iloc[-2] if len(group) >= 2 else None
+
+        change = (
+            int(latest["view_count"] - previous["view_count"])
+            if previous is not None else None
+        )
+
+        checked_gap = None
+
+        if previous is not None:
+            gap = (
+                latest["captured_at"] - previous["captured_at"]
+            ).total_seconds() / 3600
+            checked_gap = round(gap, 1)
+
+        latest_rows.append({
+            "Title": latest.get("title", ""),
+            "Channel": latest.get("channel_title", ""),
+            "Views now": int(latest["view_count"]),
+            "Views gained": change,
+            "Hours between checks": checked_gap,
+            "Video": f"https://www.youtube.com/watch?v={video_id}",
+            "Video ID": video_id,
+            "Last checked": latest["captured_at"].strftime(
+                "%Y-%m-%d %H:%M UTC"
+            ),
+        })
+
+    return pd.DataFrame(latest_rows), tracked
+
 
 def metric_card(col, label, value, help_text=None):
     col.metric(label, value, help=help_text)
