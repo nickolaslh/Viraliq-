@@ -17,9 +17,6 @@ API_BASE = "https://www.googleapis.com/youtube/v3"
 def get_supabase():
     url = st.secrets["SUPABASE_URL"].strip().rstrip("/")
     key = st.secrets["SUPABASE_SECRET_KEY"].strip()
-
-    st.write("Supabase URL:", url)
-
     return create_client(url, key)
     )
 def test_supabase():
